@@ -6,6 +6,7 @@ import { useWorkflowState } from '@/app/composables/useWorkflowState';
 import { useWorkflowInitialization } from '@/app/composables/useWorkflowInitialization';
 import { usePostMessageHandler } from '@/app/composables/usePostMessageHandler';
 import AskAssistantFloatingButton from '@/features/ai/assistant/components/Chat/AskAssistantFloatingButton.vue';
+import CanvasChatOverlay from '@/features/ai/chatHub/components/CanvasChatOverlay.vue';
 import { useAssistantStore } from '@/features/ai/assistant/assistant.store';
 import AppHeader from '@/app/components/app/AppHeader.vue';
 import AppSidebar from '@/app/components/app/AppSidebar.vue';
@@ -96,6 +97,7 @@ onBeforeUnmount(() => {
 		</template>
 		<template #overlays>
 			<AskAssistantFloatingButton v-if="assistantStore.isFloatingButtonShown" />
+			<CanvasChatOverlay />
 		</template>
 	</BaseLayout>
 </template>
