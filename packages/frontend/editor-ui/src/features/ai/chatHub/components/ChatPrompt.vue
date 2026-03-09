@@ -36,6 +36,7 @@ const props = defineProps<{
 	showDynamicCredentialsMissingCallout: boolean;
 	aiCreditsQuota: string;
 	compact?: boolean;
+	placeholder?: string;
 }>();
 
 const chatStore = useChatStore();
@@ -66,6 +67,9 @@ const speechInput = useSpeechRecognition({
 });
 
 const placeholder = computed(() => {
+	if (props.placeholder) {
+		return props.placeholder;
+	}
 	if (props.selectedModel) {
 		return i18n.baseText('chatHub.chat.prompt.placeholder.withModel', {
 			interpolate: { model: props.selectedModel.name ?? 'a model' },
@@ -408,7 +412,7 @@ defineExpose({
 						</N8nTooltip>
 						<N8nIconButton
 							v-if="speechInput.isSupported"
-							variant="outline"
+							variant="ghost"
 							:title="
 								speechInput.isListening.value
 									? i18n.baseText('chatHub.chat.prompt.button.stopRecording')
@@ -492,7 +496,7 @@ defineExpose({
 							</N8nTooltip>
 							<N8nIconButton
 								v-if="speechInput.isSupported"
-								variant="outline"
+								variant="ghost"
 								:title="
 									speechInput.isListening.value
 										? i18n.baseText('chatHub.chat.prompt.button.stopRecording')
