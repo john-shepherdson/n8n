@@ -9,6 +9,8 @@ import type {
 	ChatHubConversationResponse,
 	ChatHubRegenerateMessageRequest,
 	ChatHubEditMessageRequest,
+	ChatHubManualEditMessageRequest,
+	ChatHubManualRegenerateMessageRequest,
 	ChatSessionId,
 	ChatMessageId,
 	ChatHubAgentDto,
@@ -58,12 +60,13 @@ export async function sendMessageApi(
  */
 export async function sendMessageManualApi(
 	ctx: IRestApiContext,
+	workflowId: string,
 	payload: ChatHubManualSendMessageRequest,
 ): Promise<ChatSendMessageResponse> {
 	return await makeRestApiRequest<ChatSendMessageResponse>(
 		ctx,
 		'POST',
-		'/chat/conversations/send/manual',
+		`/chat/conversations/send/manual/${workflowId}`,
 		payload,
 	);
 }
@@ -89,6 +92,27 @@ export async function editMessageApi(
 }
 
 /**
+ * Edit a message using the draft workflow version (manual execution from canvas).
+ * Returns immediately; actual content comes via Push events.
+ */
+export async function editMessageManualApi(
+	ctx: IRestApiContext,
+	request: {
+		workflowId: string;
+		sessionId: ChatSessionId;
+		editId: ChatMessageId;
+		payload: ChatHubManualEditMessageRequest;
+	},
+): Promise<ChatSendMessageResponse> {
+	return await makeRestApiRequest<ChatSendMessageResponse>(
+		ctx,
+		'POST',
+		`/chat/conversations/${request.sessionId}/messages/${request.editId}/edit/manual/${request.workflowId}`,
+		request.payload,
+	);
+}
+
+/**
  * Regenerate a message and stream the AI response.
  * Returns immediately; actual content comes via Push events.
  */
@@ -104,6 +128,27 @@ export async function regenerateMessageApi(
 		ctx,
 		'POST',
 		`/chat/conversations/${request.sessionId}/messages/${request.retryId}/regenerate`,
+		request.payload,
+	);
+}
+
+/**
+ * Regenerate a message using the draft workflow version (manual execution from canvas).
+ * Returns immediately; actual content comes via Push events.
+ */
+export async function regenerateMessageManualApi(
+	ctx: IRestApiContext,
+	request: {
+		workflowId: string;
+		sessionId: ChatSessionId;
+		retryId: ChatMessageId;
+		payload: ChatHubManualRegenerateMessageRequest;
+	},
+): Promise<ChatSendMessageResponse> {
+	return await makeRestApiRequest<ChatSendMessageResponse>(
+		ctx,
+		'POST',
+		`/chat/conversations/${request.sessionId}/messages/${request.retryId}/regenerate/manual/${request.workflowId}`,
 		request.payload,
 	);
 }
