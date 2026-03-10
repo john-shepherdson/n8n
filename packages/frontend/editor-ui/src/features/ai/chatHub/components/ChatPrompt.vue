@@ -444,25 +444,6 @@ defineExpose({
 
 <style lang="scss" module>
 .prompt {
-	display: grid;
-	place-items: center;
-}
-
-.callout {
-	margin: -1px;
-	padding: var(--spacing--sm);
-	border-radius: 16px 16px 0 0;
-}
-
-.closeButton {
-	margin-left: var(--spacing--sm);
-}
-
-.fileInput {
-	display: none;
-}
-
-.prompt {
 	width: 100%;
 	position: relative;
 	display: flex;
@@ -493,6 +474,20 @@ defineExpose({
 			var(--spacing--sm) + var(--attachments-el--height) + 52px /* callout height */
 		);
 	}
+}
+
+.callout {
+	margin: -1px;
+	padding: var(--spacing--sm);
+	border-radius: 16px 16px 0 0;
+}
+
+.closeButton {
+	margin-left: var(--spacing--sm);
+}
+
+.fileInput {
+	display: none;
 }
 
 .header,
